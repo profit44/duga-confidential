@@ -2,8 +2,8 @@
 
 **Encrypted prediction markets on BNB Chain.** You bet YES or NO, and your side and stake stay encrypted with Zama's fully homomorphic encryption (FHE) until the market resolves. The contract adds up encrypted bets without ever decrypting them. Nobody (other bettors, bots, validators, or the operator) can see the running pools, so nobody can copy-trade, front-run or herd. At resolution only the two aggregate totals are decrypted, with the proof checked on-chain. Payouts are computed on ciphertexts, and only you can decrypt yours.
 
-- Live app: https://duga-confidential.vercel.app *(see "Status" below)*
-- Video pitch (3 min): see the GitHub release assets
+- Live app: https://duga-confidential.vercel.app
+- Video pitch (3 min): https://github.com/profit44/duga-confidential/releases/download/v0.1.0/duga-confidential-pitch.mp4
 - Built for the **BNB Chain Privacy Hackathon** (HackQuest), Zama track and Four.meme track
 - Prior work: this concept extends the author's earlier Solana project [Duga](https://github.com/profit44/duga), a public prediction market. **All code here is new**, written for BNB Chain and Zama during the hackathon.
 
@@ -95,6 +95,7 @@ Solidity 0.8.27 · @fhevm/solidity 0.14 (ZamaEthereumConfig resolves the BSC tes
 ## Status / honesty notes
 
 - Simulated or mocked parts: cUSDm (test token), MockOpenFourToken (simulated meme-token phase), and the simulator tab (in-browser model of the contract).
-- Code status is listed at the top of this README and in the release notes.
+- **BSC testnet deployment: PENDING.** The deployer address `0xd3BaFf6C3a72de88b3Df5B42713C294A00132DB6` (a dedicated testnet-only key) is waiting for tBNB from a faucet. Until then the Live tab shows "not deployed" and the addresses above read DEPLOY_PENDING. Everything else is complete: contracts, 10 passing tests on the local FHEVM stack, the frontend, and the deploy/e2e scripts.
+- The Live tab's browser FHE calls (@fhevm/sdk encrypt/user-decrypt/public-decrypt against relayer.testnet.zama.org) compile, but they are not yet exercised end-to-end on testnet.
 
 License: MIT.
