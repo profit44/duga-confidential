@@ -1,0 +1,11 @@
+node_modules
+.next
+artifacts
+cache
+coverage
+types
+*.tsbuildinfo
+.env*
+*.key
+video-work/
+*.mp4

@@ -1,0 +1,11 @@
+import deployments from './deployments.json';
+export const CHAIN_ID = 97;
+export const RPC_URL = 'https://bsc-testnet-rpc.publicnode.com';
+export const EXPLORER = 'https://testnet.bscscan.com';
+export const TOKEN = deployments.token as string;
+export const MARKET = deployments.market as string;
+export const RESOLVER = ((deployments as any).resolver ?? '') as string;
+export const DEPLOYED = Boolean(TOKEN && MARKET);
+export const UNIT = 1_000_000n;
+export const STATUS = ['Open', 'Resolving', 'Settled', 'Voided'] as const;
+export const short = (a: string) => (a ? a.slice(0, 6) + '…' + a.slice(-4) : '');
